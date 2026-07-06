@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-brahmagupta-53f2be550f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-45c519-coll-bdb9d53b4789424cb8f24c288378497d/ # e.g. /infallible-naveen-... beautiful-brahmagupta-53f2be550f/
+  scaleTargetRef:
+    name: beautiful-brahmagupta-53f2be550f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-brahmagupta-53f2be550f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
